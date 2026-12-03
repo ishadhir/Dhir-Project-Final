@@ -23,8 +23,7 @@ def get(table, row):
 def ratio(a, b):
     return a / b if a and b else None
 
-tab1, tab2, tab3, tab4, tab_pred, tab5 = st.tabs(["Home", "Health", "Risk", "Valuation", "Prediction", "Recommendation"])
-
+tab1, tab2, tab3, tab4, tab_pred, tab5, tab_help, tab_sources, tab_code = st.tabs(["Home", "Health", "Risk", "Valuation", "Prediction", "Recommendation", "Concepts & Help", "Sources", "Source Code"])
 
 # ---------- HOME ----------
 with tab1:
@@ -186,3 +185,80 @@ with tab5:
 
     st.write(f"Points: {points} / 3 (health, valuation, alpha)")
     st.caption("Class project only. Not investment advice.")
+
+
+# ---------- CONCEPTS & HELP ----------
+with tab_help:
+    st.header("Key Concepts & How to Use This App")
+
+    st.subheader("How to use the app")
+    st.markdown("""
+1. Type a stock ticker (e.g., **AAPL**, **MSFT**) in the box at the top.
+2. Click through the tabs from left to right: **Health → Risk → Valuation → Prediction → Recommendation**.
+3. On **Valuation**, move the sliders to test different discount rates (r) and growth rates (g).
+4. The **Recommendation** tab combines all the models into one BUY / HOLD / SELL call.
+
+*Tip:* The Prediction tab downloads data for ~30 stocks, so the first load can take 30–60 seconds.
+""")
+
+    st.subheader("Key financial concepts")
+    with st.expander("CAPM, Beta (β) and Alpha (α)"):
+        st.markdown("""
+**CAPM:** (Rᵢ − R_f) = α + β(R_mkt − R_f) + e
+
+- **Beta (β):** how much the stock moves with the market. β > 1 = more volatile than the market; β < 1 = less volatile.
+- **Alpha (α):** return above (or below) what CAPM predicts for the stock's risk. α > 0 = outperformed.
+- **R²:** share of the stock's movement explained by the market. Low R² means β and α are less reliable.
+""")
+    with st.expander("DCF Valuation (intrinsic value)"):
+        st.markdown("""
+A stock is worth the present value of its future free cash flows. We use a **growing perpetuity**:
+
+**Value = FCF × (1 + g) / (r − g)**, divided by shares outstanding.
+
+- **r** = discount rate (required return); **g** = long-run growth (≈ 3%, like GDP). r must be greater than g.
+- If intrinsic value > market price, the stock looks **undervalued**.
+""")
+    with st.expander("Prediction model (P/E and ROA → next-year alpha)"):
+        st.markdown("""
+- **P/E** = Price ÷ Earnings per share (how expensive the stock is).
+- **ROA** = Net income ÷ Total assets (how profitable the company is).
+- We regress each peer stock's **next-year alpha** (its return minus the S&P 500's) on last year's P/E and ROA (OLS), and fit a **logit** model for the chance of beating the market.
+- We plug in the chosen company's latest P/E and ROA to predict next year.
+- Stock returns are hard to predict, so expect a low R².
+""")
+    with st.expander("Recommendation scoring"):
+        st.markdown("""
+The app gives 1 point for each positive signal:
+1. Financial health score is strong
+2. DCF intrinsic value > market price
+3. CAPM alpha > 0
+4. Predicted next-year alpha > 0
+
+**3–4 points = BUY · 2 points = HOLD · 0–1 points = SELL**
+""")
+
+# ---------- SOURCES ----------
+with tab_sources:
+    st.header("Sources & AI Use")
+    st.markdown("""
+**Data**
+- Yahoo Finance, accessed through the `yfinance` Python library (stock prices and financial statements)
+- SPY (S&P 500 ETF) used as the market benchmark
+
+**Python libraries**
+- `streamlit` (web app), `pandas` and `numpy` (data), `statsmodels` (OLS and logit regressions)
+
+**Course materials**
+- AC420 lectures (Prof. Wysocki): CAPM and Fama-French (Lectures 12–14), DCF and P/E valuation (Lectures 15–16), measuring and predicting performance (Lectures 17–18)
+
+**AI use**
+- Claude (Anthropic) was used to help write and debug the Prediction tab code and these help pages. All AI-generated code was reviewed and tested by our team.
+""")
+
+# ---------- SOURCE CODE ----------
+with tab_code:
+    st.header("Full Source Code")
+    st.markdown("GitHub repository: https://github.com/YOUR-USERNAME/YOUR-REPO")
+    with open(__file__, "r") as f:
+        st.code(f.read(), language="python")

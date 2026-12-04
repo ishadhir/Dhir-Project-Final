@@ -3,6 +3,7 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 import statsmodels.api as sm
+import time
 
 st.title("Stock Health Check")
 
@@ -253,12 +254,12 @@ with tab_sources:
 - AC420 lectures (Prof. Wysocki): CAPM and Fama-French (Lectures 12–14), DCF and P/E valuation (Lectures 15–16), measuring and predicting performance (Lectures 17–18)
 
 **AI use**
-- Claude (Anthropic) was used to help write and debug the Prediction tab code and these help pages. All AI-generated code was reviewed and tested by our team.
+- Claude (Anthropic) was used to help write and debug the Prediction tab code and these help pages. All AI-generated code was reviewed and tested.
 """)
 
 # ---------- SOURCE CODE ----------
 with tab_code:
     st.header("Full Source Code")
-    st.markdown("GitHub repository: https://github.com/YOUR-USERNAME/YOUR-REPO")
+    st.markdown("GitHub repository: https://github.com/ishadhir/Project-Practice")
     with open(__file__, "r") as f:
         st.code(f.read(), language="python")

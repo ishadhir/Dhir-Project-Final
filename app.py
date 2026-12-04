@@ -33,7 +33,9 @@ tab1, tab2, tab3, tab4, tab_pred, tab5, tab_help, tab_sources, tab_code = st.tab
 # ---------- HOME ----------
 with tab1:
     st.header(info.get("longName", ticker))
-    st.write("Sector:", info.get("sector"))
+    sector = info.get("sector")
+    if sector:
+        st.write("Sector:", sector)
     st.metric("Current Price", f"${price:,.2f}")
 
 # ---------- HEALTH ----------

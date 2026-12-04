@@ -145,7 +145,7 @@ with tab5:
     else:
         st.error("SELL")
 
-    st.write(f"Points: {points} / 3 (health, valuation, alpha)")
+    st.write(f"Points: {points} / 4 (health, valuation, alpha, prediction)")
     st.caption("Class project only. Not investment advice.")
 
 

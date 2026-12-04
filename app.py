@@ -103,6 +103,9 @@ with tab_pred:
         eps_now = get(income, "Diluted EPS")
         ni_now = get(income, "Net Income")
         ta_now = get(balance, "Total Assets")
+        shares_now = get(balance, "Ordinary Shares Number")
+        if not eps_now and ni_now and shares_now:
+            eps_now = ni_now / shares_now   # EPS = Net Income / Shares
 
         if not eps_now or eps_now <= 0 or not ta_now or ni_now is None:
             st.warning("This company has negative or missing earnings, so P/E can't be used.")

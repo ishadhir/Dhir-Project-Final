@@ -10,7 +10,11 @@ st.title("Stock Health Check")
 ticker = st.text_input("Enter a ticker", "AAPL").upper()
 stock = yf.Ticker(ticker)
 info = stock.info
-price = stock.history(period="5d")["Close"].iloc[-1]
+hist = stock.history(period="1mo")["Close"].dropna()
+if not hist.empty:
+    price = float(hist.iloc[-1])
+else:
+    price = float(yf.download(ticker, period="1mo", auto_adjust=True)["Close"].squeeze().dropna().iloc[-1])
 income = stock.financials
 balance = stock.balance_sheet
 cashflow = stock.cashflow
@@ -107,7 +111,7 @@ with tab_pred:
         if not eps_now and ni_now and shares_now:
             eps_now = ni_now / shares_now   # EPS = Net Income / Shares
 
-        if not eps_now or eps_now <= 0 or not ta_now or ni_now is None:
+        if not eps_now or eps_now <= 0 or not ta_now or ni_now is None or pd.isna(price):
             st.warning("This company has negative or missing earnings, so P/E can't be used.")
         else:
             pe_now = price / eps_now

@@ -228,6 +228,6 @@ with tab_sources:
 # ---------- SOURCE CODE ----------
 with tab_code:
     st.header("Full Source Code")
-    st.markdown("GitHub repository: https://github.com/ishadhir/Project-Practice")
+    st.markdown("GitHub repository: https://github.com/ishadhir/Dhir-Project-Final")
     with open(__file__, "r") as f:
         st.code(f.read(), language="python")
